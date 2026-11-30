@@ -10,6 +10,12 @@
  		<p>Full Stack Web Development - Week 2 Tutorial</p> 
  		<?php 
  		// Your remaining PHP code will go here. 
+
+ 		$categories =["laptops","phones","Accessories","Audio"];
+
+ 		echo "<h2>Exercise 1:categories</h2>";
+ 		echo "<ul>";
+ 		foreach ($categories)
  	?>
  </body> 
  </html>
