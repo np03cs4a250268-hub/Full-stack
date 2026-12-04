@@ -1,3 +1,35 @@
+<?php
+  require_once 'functions.php';
+  require_once 'functions.php';
+
+  $featuredCourses = [
+    [
+      "title"       => "Web Development",
+      "description" => "Learn HTML, CSS and the basics of building modern websites.",
+      "image"       => "https://imgs.search.brave.com/qEhPCAN_JeVG9Mc__p94vTHvet8uvS4yG2Q8tr2AI6o/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAyLzE0Lzg3Lzk2/LzM2MF9GXzIxNDg3/OTY4Nl9SM0hGSmxr/NldMcjFrY2R2eTZR/OXJ0TkFTS04wQlpC/Uy5qcGc",
+      "alt"         => "HTML and CSS code in an editor window",
+      "category"    => ["Level" => "Beginner", "Length" => "6 weeks"]
+    ],
+    [
+      "title"       => "Programming",
+      "description" => "Improve programming logic through examples, exercises and projects.",
+      "image"       => "https://imgs.search.brave.com/QNpFgGJccPu3-1-9YX7WVI1pyxM97B-kT1vvKdsl5y0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzA5LzMxLzAxLzEy/LzM2MF9GXzkzMTAx/MTI3OV9DZm9xajI0/ZVNqVEJvdXFRQ1Fa/Y3lveGRNTUFsQ1dy/dC5qcGc",
+      "alt"         => "A simple programming loop in an editor window",
+      "category"    => ["Level" => "Intermediate", "Length" => "8 weeks"]
+    ],
+    [
+      "title"       => "Study Skills",
+      "description" => "Use simple techniques for better focus, organization and productivity.",
+      "image"       => "https://imgs.search.brave.com/n3O_hzBhfasnvoZw_yDZolnLyEjh27c9aq-fPWnAVpA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWcu/bWFnbmlmaWMuY29t/L3ByZW1pdW0tdmVj/dG9yL3dlYi1kZXZl/bG9wZXItY29kaW5n/LXdpdGgtcGhwLWNz/c185Njk0OTQtMjU3/NC5qcGc_c2VtdD1h/aXNfaHlicmlkJnc9/NzQwJnE9ODA",
+      "alt"         => "A student study plan written as a checklist",
+      "category"    => ["Level" => "Beginner", "Length" => "2 weeks"]
+    ]
+  ];
+
+  $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+  $courseSummaries = getCourseSummaries($featuredCourses);
+  $totalWeeks      = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +40,6 @@
 </head>
 <body>
 
-  <!-- HEADER + NAVIGATION -->
   <header class="header">
     <div class="logo">
       <h1>&lt;LearnHub /&gt;</h1>
@@ -18,6 +49,7 @@
       <ul class="nav-menu">
         <li><a href="#home">Home</a></li>
         <li><a href="#courses">Courses</a></li>
+        <li><a href="#beginner">Beginner</a></li>
         <li><a href="#resources">Resources</a></li>
         <li><a href="#media">Watch &amp; Listen</a></li>
         <li><a href="#about">About</a></li>
@@ -27,16 +59,13 @@
 
   <main>
 
-    <!-- HERO -->
     <section id="home" class="hero">
       <div class="hero-text">
-       
         <h2>Learn. Code. Grow.</h2>
         <p>Simple learning resources for students studying programming, web development and useful academic skills.</p>
         <a class="button" href="#media">Watch a Coding Lesson</a>
       </div>
 
-      <!-- a little code window made with plain HTML + CSS -->
       <div class="code-window" aria-hidden="true">
         <div class="dots"><span></span><span></span><span></span></div>
         <pre>&lt;h1&gt;Hello, LearnHub!&lt;/h1&gt;
@@ -48,42 +77,55 @@ h1 {
       </div>
     </section>
 
-    <!-- COURSES (CSS Grid, 3 columns) -->
     <section id="courses" class="section">
       <h2>Popular Courses</h2>
       <p class="section-intro">Build your skills with simple, practical learning materials.</p>
 
       <div class="course-grid">
-        <article class="course-card">
-          <img src="images/coding.jpg" alt="HTML and CSS code in an editor window">
-          <div class="card-content">
-            <h3>Web Development</h3>
-            <p>Learn HTML, CSS and the basics of building modern websites.</p>
-            <a href="#resources">Learn More →</a>
-          </div>
-        </article>
-
-        <article class="course-card">
-          <img src="images/programming.jpg" alt="A simple programming loop in an editor window">
-          <div class="card-content">
-            <h3>Programming</h3>
-            <p>Improve programming logic through examples, exercises and projects.</p>
-            <a href="#resources">Learn More →</a>
-          </div>
-        </article>
-
-        <article class="course-card">
-          <img src="images/learning.jpg" alt="A student study plan written as a checklist">
-          <div class="card-content">
-            <h3>Study Skills</h3>
-            <p>Use simple techniques for better focus, organization and productivity.</p>
-            <a href="#resources">Learn More →</a>
-          </div>
-        </article>
+        <?php foreach ($featuredCourses as $course): ?>
+          <article class="course-card">
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <div class="card-content">
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <span class="tag"><?= $course["category"]["Level"] ?></span>
+              <span class="tag"><?= $course["category"]["Length"] ?></span>
+              <br><a href="#resources">Learn More →</a>
+            </div>
+          </article>
+        <?php endforeach; ?>
       </div>
     </section>
 
-    <!-- RESOURCES + SIDEBAR (CSS Grid, 2 columns) -->
+    <section id="beginner" class="section">
+      <h2>Beginner Courses</h2>
+      <p class="section-intro">New to coding? Start with these.</p>
+
+      <div class="course-grid">
+        <?php foreach ($beginnerCourses as $course): ?>
+          <article class="course-card">
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <div class="card-content">
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <span class="tag"><?= $course["category"]["Level"] ?></span>
+              <span class="tag"><?= $course["category"]["Length"] ?></span>
+            </div>
+          </article>
+        <?php endforeach; ?>
+      </div>
+    </section>
+
+    <section class="section glance">
+      <h2>Course at a glance</h2>
+      <ul class="glance-list">
+        <?php foreach ($courseSummaries as $summary): ?>
+          <li><?= $summary ?></li>
+        <?php endforeach; ?>
+      </ul>
+      <p class="total">Total study time: <?= formatDuration($totalWeeks) ?></p>
+    </section>
+
     <section id="resources" class="resource-layout">
       <div class="resources">
         <h2>Learning Resources</h2>
@@ -139,16 +181,14 @@ h1 {
       </aside>
     </section>
 
-    <!-- FIGURE + FIGCAPTION -->
     <section class="section">
       <h2>Learning Environment</h2>
       <figure class="learning-figure">
-        <img src="images/learning.jpg" alt="A study plan with four simple habits">
+        <img src="https://imgs.search.brave.com/qEhPCAN_JeVG9Mc__p94vTHvet8uvS4yG2Q8tr2AI6o/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAyLzE0Lzg3Lzk2/LzM2MF9GXzIxNDg3/OTY4Nl9SM0hGSmxr/NldMcjFrY2R2eTZR/OXJ0TkFTS04wQlpC/Uy5qcGc" alt="A study plan with four simple habits">
         <figcaption>A focused learning environment helps students improve their academic performance.</figcaption>
       </figure>
     </section>
 
-    <!-- VIDEO + AUDIO (Flexbox row) -->
     <section id="media" class="section media-section">
       <h2>Watch &amp; Listen: Learn to Code</h2>
       <p class="section-intro">See a web page being written line by line, then listen to the same lesson.</p>
@@ -183,7 +223,6 @@ h1 {
       </div>
     </section>
 
-    <!-- ABOUT -->
     <section id="about" class="section about">
       <h2>About LearnHub</h2>
       <p>LearnHub provides students with easy access to educational materials, tutorials and multimedia resources.</p>
@@ -192,7 +231,6 @@ h1 {
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div>
       <h2>&lt;LearnHub /&gt;</h2>
@@ -204,4 +242,4 @@ h1 {
   </footer>
 
 </body>
-</html>v
+</html>
